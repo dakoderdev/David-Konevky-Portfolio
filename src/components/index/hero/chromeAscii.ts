@@ -30,9 +30,11 @@ const FRAG = COMMON + `
 uniform float u_env,u_envSpin,u_envBright,u_count,u_size,u_smooth,u_speed,u_bands,u_irid,u_grain,u_follow,u_jelly,u_density,u_rim,u_gloss,u_halo,u_haloSize,u_bgGlowAmt,u_clouds,u_cloudSpeed,u_sparkles,u_shadow;
 uniform vec3 u_tint,u_sky,u_floor,u_light,u_bgA,u_bgB,u_deep,u_glow,u_bgGlow,u_cloud;
 float map(vec3 p){float d=1e5;float t=u_time*u_speed*.35;
+ // narrow screens: tighter sideways orbits, taller vertical ones, smaller balls
+ float asp=u_res.x/u_res.y,k=clamp(asp/1.4,0.,1.),ax=min(2.2,asp*1.36),ay=mix(1.75,1.3,k),rs=mix(.7,1.,k);
  for(int i=0;i<7;i++){if(float(i)>=u_count)break;float fi=float(i);
-  vec3 c=vec3(sin(t*(.7+fi*.13)+fi*2.1)*2.2,cos(t*(.5+fi*.11)+fi*1.3)*1.3,sin(t*(.6+fi*.07)+fi)*.9);
-  float r=u_size*(.55+.35*fract(sin(fi*12.9)*43758.5));d=smin(d,length(p-c)-r,u_smooth);}
+  vec3 c=vec3(sin(t*(.7+fi*.13)+fi*2.1)*ax,cos(t*(.5+fi*.11)+fi*1.3)*ay,sin(t*(.6+fi*.07)+fi)*.9);
+  float r=u_size*rs*(.55+.35*fract(sin(fi*12.9)*43758.5));d=smin(d,length(p-c)-r,u_smooth);}
  if(u_follow>.5)d=smin(d,length(p-vec3(u_mouse*vec2(3.4,2.),.6))-.6*u_size,u_smooth);
  return d;}
 vec3 nrm(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
@@ -193,6 +195,8 @@ export function initChromeAscii(canvas: HTMLCanvasElement, host: HTMLElement): (
   };
   window.addEventListener("pointermove", onMove, { passive: true });
 
+  // no cursor (touch screens) means no follower ball
+  const cursor = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let clock = 0, last: number | null = null, raf = 0, visible = true;
 
@@ -211,6 +215,7 @@ export function initChromeAscii(canvas: HTMLCanvasElement, host: HTMLElement): (
       if (typeof v === "string") gl.uniform3fv(loc, hex(v));
       else gl.uniform1f(loc, typeof v === "boolean" ? (v ? 1 : 0) : v);
     }
+    gl.uniform1f(u.u_follow, S.follow && cursor.matches ? 1 : 0);
     gl.bindVertexArray(vao);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -238,8 +243,8 @@ export function initChromeAscii(canvas: HTMLCanvasElement, host: HTMLElement): (
     const dt = last === null ? 0 : Math.min((t - last) / 1000, 0.1);
     last = t;
     if (!reduced.matches) clock += dt;
-    spring(sx, ptr.x, 0.35, dt);
-    spring(sy, ptr.y, 0.35, dt);
+    spring(sx, ptr.x, 3, dt);
+    spring(sy, ptr.y, 3, dt);
     render();
     raf = visible && !reduced.matches ? requestAnimationFrame(loop) : 0;
   };

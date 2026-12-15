@@ -9,6 +9,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
   data-nav-theme="light"
   class="relative w-full h-dvh min-h-screen overflow-hidden isolate bg-white"
 >
+  <canvas id="hero-gl" class="absolute inset-0 h-full w-full pointer-events-none hidden" aria-hidden="true"></canvas>
   <canvas id="hero-grid" class="absolute inset-0 h-full w-full pointer-events-none"></canvas>
   <div
     id="hero-text"
@@ -25,6 +26,8 @@ const t = useTranslations(getLang(Astro.currentLocale));
 </section>
 
 <script>
+  import { initChromeAscii } from "./chromeAscii";
+
   const CONFIG = {
     cellSize: 10,
     gap: 0.5,
@@ -347,6 +350,20 @@ const t = useTranslations(getLang(Astro.currentLocale));
     const canvas = document.querySelector<HTMLCanvasElement>("#hero-grid");
     const section = document.querySelector<HTMLElement>("#hero-section");
     if (!canvas || !section) return;
+
+    // Preferred: WebGL chrome + ASCII. Falls back to the 2D noise grid.
+    const glCanvas = document.querySelector<HTMLCanvasElement>("#hero-gl");
+    if (glCanvas) {
+      glCanvas.classList.remove("hidden");
+      const dispose = initChromeAscii(glCanvas, section);
+      if (dispose) {
+        canvas.remove();
+        document.addEventListener("astro:before-swap", dispose, { once: true });
+        window.addEventListener("pagehide", dispose, { once: true });
+        return;
+      }
+      glCanvas.remove();
+    }
 
     const grid = new NoiseGrid(canvas, section, CONFIG);
 

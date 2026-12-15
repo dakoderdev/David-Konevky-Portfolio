@@ -121,9 +121,20 @@ for (let row = 0; row < rows; row++) {
   }
 }
 
+const num = (n: number) => Number(n.toFixed(3));
+
+function circlePath(col: number, row: number, radius: number) {
+  const r = num(radius);
+  const d = num(r * 2);
+  return `M${num(col + 0.5 - r)} ${row + 0.5}a${r} ${r} 0 1 0 ${d} 0a${r} ${r} 0 1 0 ${-d} 0z`;
+}
+
+// Each variant is drawn as two paths (filled cells, ring cells). One element per
+// cell meant thousands of SVG nodes, which blocked the page's layout on phones.
 function buildVariant(random: () => number) {
   const pickDarkCellType = makePickDarkCellType(random);
-  const cells: { type: CellType; row: number; col: number }[] = [];
+  let filled = "";
+  let rings = "";
   let i = 0;
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
@@ -132,10 +143,18 @@ function buildVariant(random: () => number) {
       if (luminance <= hybridDarkCutoff) type = "square";
       else if (luminance >= hybridLightCutoff) type = "empty";
       else type = pickDarkCellType();
-      cells.push({ type, row, col });
+
+      if (type === "square") {
+        const size = num(cellSize);
+        filled += `M${num(col + inset)} ${num(row + inset)}h${size}v${size}h${-size}z`;
+      } else if (type === "fullCircle") {
+        filled += circlePath(col, row, cellSize / 2);
+      } else if (type === "ringCircle") {
+        rings += circlePath(col, row, cellSize * 0.395);
+      }
     }
   }
-  return cells;
+  return { filled, rings };
 }
 
 const variants = Array.from({ length: Math.max(1, variantCount) }, (_, i) =>
@@ -145,7 +164,7 @@ const variants = Array.from({ length: Math.max(1, variantCount) }, (_, i) =>
 
 <div class="blog-icon-wrap h-85 sm:h-101.5" data-cycle-seconds={cycleSeconds}>
   {
-    variants.map((cells, variantIndex) => (
+    variants.map(({ filled, rings }, variantIndex) => (
       <svg
         class="blog-icon h-85 sm:h-101.5"
         data-variant={variantIndex}
@@ -154,40 +173,8 @@ const variants = Array.from({ length: Math.max(1, variantCount) }, (_, i) =>
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {cells.map(({ type, row, col }) => {
-          const cx = col + 0.5;
-          const cy = row + 0.5;
-
-          if (type === "square") {
-            return (
-              <rect
-                x={col + inset}
-                y={row + inset}
-                width={cellSize}
-                height={cellSize}
-                fill="black"
-              />
-            );
-          }
-
-          if (type === "ringCircle") {
-            return (
-              <circle
-                cx={cx}
-                cy={cy}
-                r={cellSize * 0.395}
-                stroke="black"
-                stroke-width={cellSize * 0.2}
-              />
-            );
-          }
-
-          if (type === "fullCircle") {
-            return <circle cx={cx} cy={cy} r={cellSize / 2} fill="black" />;
-          }
-
-          return null;
-        })}
+        <path d={filled} fill="black" />
+        <path d={rings} stroke="black" stroke-width={num(cellSize * 0.2)} />
       </svg>
     ))
   }

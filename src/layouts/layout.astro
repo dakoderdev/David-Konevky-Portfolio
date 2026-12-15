@@ -53,10 +53,19 @@ const isHome = Astro.url.pathname.replace(/\/$/, "") === localizePath("", lang).
 				font-display: swap;
 				src: url(/fonts/doto-900.woff2) format('woff2');
 			}
+			/* Geist Pixel with simplified outlines: every pixel is a 4-point square instead
+			   of 26 points. The Google Fonts version stalls layout for seconds. */
+			@font-face {
+				font-family: 'Geist Pixel';
+				font-style: normal;
+				font-weight: 400;
+				font-display: swap;
+				src: url(/fonts/geist-pixel.woff2) format('woff2');
+			}
 		</style>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 		<script defer src="https://cloud.umami.is/script.js" data-website-id="d37bbbd6-0a4a-4b95-bca8-4d9f214f37c2"></script>
 		<title>{t("meta.title")}</title>
 	</head>

@@ -1,20 +1,21 @@
-import { createGlyphAtlas, float } from "../asciiRenderer";
+import { createGlyphAtlas, float, STROKES } from "../asciiRenderer";
 
 /**
  * Project screenshots: printed with the hero's characters first, then liquid
- * blobs melt them into the real image. The pointer drags ASCII blobs back over it.
+ * blobs melt them into the real image. Hovering turns it all back into ASCII,
+ * except for a liquid window that follows the pointer.
  * The canvas is an overlay, so the plain <img> is always there underneath.
  */
 const S = {
   cell: 6, // px, character size (same as the hero)
-  narrowCell: 4, // px, on images thinner than `narrow`
+  narrowCell: 5, // px, on images thinner than `narrow`
   narrow: 500,
   print: 0.7, // s, characters appearing from top to bottom
   hold: 0.35, // s, the full ASCII image stays
   melt: 1.5, // s, blobs uncovering the image
   startRatio: 0.35, // visible fraction of the image that starts it
-  pointerSize: 0.17, // blob radius, relative to the image height
-  pointerGrow: 0.18, // s, blobs growing and shrinking on enter / leave
+  pointerSize: 0.55, // window radius, relative to the image height
+  pointerGrow: 0.18, // s, ASCII and window growing and shrinking on enter / leave
 } as const;
 
 const BLOBS = 5; // melt seeds
@@ -26,10 +27,11 @@ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-
 // Distances are in image heights. The canvas is transparent wherever the real image shows.
 const FRAG = `#version 300 es
 precision highp float;out vec4 o;
-uniform sampler2D uI,uA;uniform vec2 uR,uFit;uniform float uC,uN,uPrint,uMelt,uLod;
+uniform sampler2D uI,uA;uniform vec2 uR,uFit;uniform float uC,uN,uPrint,uMelt,uLod,uHover;
 uniform vec3 uTrail[${TRAIL}];
 const vec3 SEED[${BLOBS}]=vec3[](vec3(.16,.3,1.),vec3(.5,.72,.85),vec3(.86,.25,1.1),vec3(.35,.05,.7),vec3(.72,.95,.8));
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+${STROKES}
 void main(){
  vec2 fc=gl_FragCoord.xy;fc.y=uR.y-fc.y;
  vec2 id=floor(fc/uC),c=(id+.5)*uC,uv=c/uR;
@@ -40,7 +42,9 @@ void main(){
  float ptr=0.;
  for(int i=0;i<${TRAIL};i++){vec2 q=p-uTrail[i].xy;ptr+=uTrail[i].z*uTrail[i].z/max(dot(q,q),1e-4);}
  bool open=melt>1.&&uMelt>0.;
- if(open&&ptr<1.){o=vec4(0);return;}
+ // hovering scatters the characters back over the whole image, minus the window
+ bool covered=!open||hash(id+5.)<uHover;
+ if(!covered||(uHover>0.&&ptr>=1.)){o=vec4(0);return;}
 
  // dark screenshots are printed as negatives, so the page stays white
  vec3 W=vec3(.299,.587,.114);
@@ -48,12 +52,18 @@ void main(){
  float ink=mean<.4?l:1.-l;
  ink=pow(clamp(ink*1.15,0.,1.),.8);
  // solid rim on the liquid's edge
- float rim=open?smoothstep(1.35,1.,ptr):uMelt>0.?smoothstep(.72,1.,melt):0.;
+ float rim=max(uHover*smoothstep(.72,1.,ptr),!open&&uMelt>0.?smoothstep(.72,1.,melt):0.);
  ink=max(ink,rim);
  ink*=step(uv.y+hash(id)*.25,uPrint*1.25);
- float idx=floor(ink*(uN-1.)+.5);vec2 g=fract(fc/uC);
+ vec2 g=fract(fc/uC);
+ // like the rest of the page: some of the darkest cells, and of the liquid's edge, are solid squares
+ if(ink>.7&&hash(id+17.)<(rim>.5?.55:.3)){
+  float line=clamp((.065-stroke(int(hash(id+7.)*4.),g))*uC+.5,0.,1.);
+  o=vec4(vec3(line),1);return;}
+ float idx=floor(ink*(uN-1.)+.5);
  float m=texture(uA,vec2((idx+g.x)/uN,g.y)).r;
- o=vec4(vec3(1.-m*${float(0.95)}),1);}`;
+ // lighter areas print grey, as in the hero
+ o=vec4(vec3(1.-m*mix(.3,${float(0.95)},ink)),1);}`;
 
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
@@ -85,7 +95,7 @@ export async function initAsciiReveal(host: HTMLElement) {
   gl.useProgram(prog);
   gl.bindVertexArray(gl.createVertexArray());
   const u = (name: string) => gl.getUniformLocation(prog, name);
-  const at = { R: u("uR"), fit: u("uFit"), C: u("uC"), print: u("uPrint"), melt: u("uMelt"), lod: u("uLod"), trail: u("uTrail") };
+  const at = { R: u("uR"), fit: u("uFit"), C: u("uC"), print: u("uPrint"), melt: u("uMelt"), lod: u("uLod"), hover: u("uHover"), trail: u("uTrail") };
 
   gl.activeTexture(gl.TEXTURE1);
   const atlas = createGlyphAtlas(gl);
@@ -106,7 +116,7 @@ export async function initAsciiReveal(host: HTMLElement) {
   const END = S.print + S.hold + S.melt;
 
   const fit = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const cssW = host.clientWidth;
     const w = Math.max(1, Math.round(cssW * dpr)), h = Math.max(1, Math.round(host.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -126,6 +136,7 @@ export async function initAsciiReveal(host: HTMLElement) {
     gl.uniform1f(at.print, clamp01(clock / S.print));
     gl.uniform1f(at.melt, clock >= END ? 10 : easeInOut(clamp01((clock - S.print - S.hold) / S.melt)));
     gl.uniform3fv(at.trail, trail);
+    gl.uniform1f(at.hover, ptr.size);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -141,6 +152,7 @@ export async function initAsciiReveal(host: HTMLElement) {
       trail[i * 3 + 1] += (ptr.y - trail[i * 3 + 1]) * k;
       trail[i * 3 + 2] = ptr.size * S.pointerSize * (0.62 - i * 0.1);
     }
+    if (ptr.over && ptr.size > 0.99) ptr.size = 1;
     render();
     // idle unless something is moving
     raf = clock < END || ptr.size > 0 || ptr.over ? requestAnimationFrame(loop) : 0;

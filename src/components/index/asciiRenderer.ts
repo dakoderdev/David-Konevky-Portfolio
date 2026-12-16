@@ -61,18 +61,20 @@ export const TONEMAP = `o=vec4(mix(clamp(col,0.,1.),1.-exp(-col*1.25),.6),1);`;
 
 const QUAD = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
-const ASCII_FRAG = `#version 300 es
-precision highp float;out vec4 o;uniform sampler2D uS,uA;uniform vec2 uG;uniform float uC,uN,uInk,uCon,uBr,uInv,uOut,uSq,uMany;
-// integer hash: the usual sin() one is too coarse on the GPU for small chances
-float hash(vec2 p){highp uvec2 q=uvec2(p)*uvec2(1597334673u,3812015801u);return float((q.x^q.y)*1597334673u)/4294967295.;}
-// the hand's characters as strokes, same shapes as asciiDots.ts (y goes down)
+/** GLSL `stroke(k, p)`: distance to a character drawn inside a black square. */
+export const STROKES = `// the hand's characters as strokes, same shapes as asciiDots.ts (y goes down)
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
 float stroke(int k,vec2 p){
  if(k==0)return seg(p,vec2(.28,.86),vec2(.72,.14));
  if(k==1)return seg(p,vec2(.28,.14),vec2(.72,.86));
  if(k==2)return seg(p,vec2(.5,.1),vec2(.5,.9));
  if(k==3)return min(seg(p,vec2(.22,.16),vec2(.78,.84)),seg(p,vec2(.78,.16),vec2(.22,.84)));
- vec2 q=abs(p-.5);return min(max(abs(q.x-.14),q.y-.38),max(abs(q.y-.12),q.x-.36));}
+ vec2 q=abs(p-.5);return min(max(abs(q.x-.14),q.y-.38),max(abs(q.y-.12),q.x-.36));}`;
+const ASCII_FRAG = `#version 300 es
+precision highp float;out vec4 o;uniform sampler2D uS,uA;uniform vec2 uG;uniform float uC,uN,uInk,uCon,uBr,uInv,uOut,uSq,uMany;
+// integer hash: the usual sin() one is too coarse on the GPU for small chances
+float hash(vec2 p){highp uvec2 q=uvec2(p)*uvec2(1597334673u,3812015801u);return float((q.x^q.y)*1597334673u)/4294967295.;}
+${STROKES}
 void main(){vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/uC);
  // four taps on the cell's corners: a soft blur a bit wider than the cell, which keeps outlines solid
  vec2 q=cell+.5;vec3 c=.25*(texture(uS,(q+vec2(-.5,-.5))/uG).rgb+texture(uS,(q+vec2(.5,-.5))/uG).rgb+texture(uS,(q+vec2(-.5,.5))/uG).rgb+texture(uS,(q+vec2(.5,.5))/uG).rgb);

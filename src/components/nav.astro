@@ -163,6 +163,11 @@ const otherLang = lang === "en" ? "es" : "en";
   }
 
   @media (max-width: 639.98px) {
+    #nav-menu a::before,
+    #nav-menu a::after {
+      inset-inline: 0;
+    }
+
     .nav-menu-panel {
       position: fixed;
       top: -0.75rem;
@@ -173,7 +178,7 @@ const otherLang = lang === "en" ? "es" : "en";
       max-width: 22rem;
       flex-direction: column;
       justify-content: center;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 1.5rem;
       padding: 2rem;
       transform: translateX(100%);

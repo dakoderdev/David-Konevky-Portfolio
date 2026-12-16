@@ -62,7 +62,7 @@ export const TONEMAP = `o=vec4(mix(clamp(col,0.,1.),1.-exp(-col*1.25),.6),1);`;
 const QUAD = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 const ASCII_FRAG = `#version 300 es
-precision highp float;out vec4 o;uniform sampler2D uS,uA;uniform vec2 uG;uniform float uC,uN,uInk,uCon,uBr,uInv,uOut,uSq;
+precision highp float;out vec4 o;uniform sampler2D uS,uA;uniform vec2 uG;uniform float uC,uN,uInk,uCon,uBr,uInv,uOut,uSq,uMany;
 // integer hash: the usual sin() one is too coarse on the GPU for small chances
 float hash(vec2 p){highp uvec2 q=uvec2(p)*uvec2(1597334673u,3812015801u);return float((q.x^q.y)*1597334673u)/4294967295.;}
 // the hand's characters as strokes, same shapes as asciiDots.ts (y goes down)
@@ -86,7 +86,7 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/uC);
  // anywhere on the background (orbs are in front), sparse, and fading out around the text in the middle
  float away=smoothstep(.28,.55,length((mid-.5)*vec2(1.,1.3)));
  // a few seeds also take the cell to their right or below, making clumps of 2 or 3
- float chance=.008*away;vec2 left=cell-vec2(1,0),above=cell+vec2(0,1),seed=vec2(-1);
+ float chance=.008*uMany*away;vec2 left=cell-vec2(1,0),above=cell+vec2(0,1),seed=vec2(-1);
  if(hash(cell)<chance)seed=cell;
  else if(hash(left)<chance&&hash(left+11.)<.3)seed=left;
  else if(hash(above)<chance&&hash(above+13.)<.3)seed=above;
@@ -225,6 +225,7 @@ export function createAsciiRenderer(canvas: HTMLCanvasElement, host: HTMLElement
     gl.uniform1f(a.uInv, ASCII.invert ? 1 : 0);
     gl.uniform1f(a.uOut, ASCII.invertOutput ? 1 : 0);
     gl.uniform1f(a.uSq, def.darkLines ? 2 : def.squares ? 1 : 0);
+    gl.uniform1f(a.uMany, host.clientWidth < 640 ? 3 : 1); // more squares on phones
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

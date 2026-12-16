@@ -71,6 +71,23 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/uC);
  float m=texture(uA,vec2((idx+g.x)/uN,g.y)).r;
  vec3 r=c/max(max(max(c.r,c.g),c.b),max(1.-uInk,.004))*m;if(uOut>.5)r=1.-r;o=vec4(r,1);}`;
 
+/** The characters in a row, lightest first. Leaves the texture bound to the active unit. */
+export function createGlyphAtlas(gl: WebGL2RenderingContext) {
+  const glyphs = [...ASCII.chars], G = 48;
+  const texture = gl.createTexture(), c = document.createElement("canvas");
+  c.width = G * glyphs.length; c.height = G;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#000"; x.fillRect(0, 0, c.width, G);
+  x.fillStyle = "#fff"; x.font = `bold ${G * 0.82}px ui-monospace,Menlo,Consolas,monospace`;
+  x.textAlign = "center"; x.textBaseline = "middle";
+  glyphs.forEach((ch, i) => x.fillText(ch, i * G + G / 2, G / 2 + 2));
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  return { texture, count: glyphs.length };
+}
+
 export function createAsciiRenderer(canvas: HTMLCanvasElement, host: HTMLElement, def: AsciiScene): (() => void) | null {
   const ink = def.ink ?? ASCII.ink, follow = def.follow ?? 3;
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
@@ -108,22 +125,7 @@ export function createAsciiRenderer(canvas: HTMLCanvasElement, host: HTMLElement
   }
   const vao = gl.createVertexArray();
 
-  // glyph atlas
-  const glyphs = [...ASCII.chars];
-  const atlas = gl.createTexture();
-  {
-    const G = 48, c = document.createElement("canvas");
-    c.width = G * glyphs.length; c.height = G;
-    const x = c.getContext("2d")!;
-    x.fillStyle = "#000"; x.fillRect(0, 0, c.width, G);
-    x.fillStyle = "#fff"; x.font = `bold ${G * 0.82}px ui-monospace,Menlo,Consolas,monospace`;
-    x.textAlign = "center"; x.textBaseline = "middle";
-    glyphs.forEach((ch, i) => x.fillText(ch, i * G + G / 2, G / 2 + 2));
-    gl.bindTexture(gl.TEXTURE_2D, atlas);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  }
+  const { texture: atlas, count: glyphCount } = createGlyphAtlas(gl);
 
   // offscreen target for the scene: only SAMPLES x SAMPLES pixels per ASCII cell
   const fbo = gl.createFramebuffer(), tex = gl.createTexture();
@@ -184,7 +186,7 @@ export function createAsciiRenderer(canvas: HTMLCanvasElement, host: HTMLElement
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform2f(a.uG, cols, rows);
     gl.uniform1f(a.uC, cell);
-    gl.uniform1f(a.uN, glyphs.length);
+    gl.uniform1f(a.uN, glyphCount);
     gl.uniform1f(a.uInk, ink);
     gl.uniform1f(a.uCon, ASCII.contrast);
     gl.uniform1f(a.uBr, def.bright?.(host.clientWidth) ?? ASCII.bright);

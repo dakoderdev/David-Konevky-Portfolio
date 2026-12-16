@@ -1,8 +1,23 @@
+import cef18 from "../assets/projects/cef-18.png";
 import corralonArtesan from "../assets/projects/corralon-artesan.png";
 import showboxd from "../assets/projects/showboxd.png";
 import vinimusic from "../assets/projects/vinimusic.png";
 
 const PROJECTS = [
+    {
+        name: "CEF-18",
+        stack: ["Next.js", "Tailwind CSS", "Prisma", "Neon", "Vercel"],
+        image: cef18,
+        link: "https://cef-18.vercel.app/",
+        description: {
+            en: `Management system for a Physical Education Center, covering members, fees,
+        documents, class enrollment and attendance. Each role gets its own view, from administrators
+        to teachers, students and guardians.`,
+            es: `Sistema de gestión para un Centro de Educación Física: socios, cuotas,
+        documentos, inscripciones y asistencia. Cada rol tiene su propia vista, desde la administración
+        hasta docentes, alumnos y tutores.`,
+        },
+    },
     {
         name: "Corralón Artesan",
         stack: ["Next.js", "Tailwind CSS", "Vercel"],

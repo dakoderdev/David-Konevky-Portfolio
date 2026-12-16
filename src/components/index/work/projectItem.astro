@@ -8,37 +8,11 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
-<a href={project.link} class="flex w-full max-w-3xl flex-col gap-1 mb-4 pb-6 first:mb-0">
-  <div class="flex flex-col sm:flex-row justify-start sm:justify-between md:justify-start gap-3 sm:items-end pb-2">
-    <h3 class="flex -ml-0.5 sm:ml-0 items-center text-3xl tracking-tight font-pixel">
-      <span class="h-6 w-fit flex items-center">
-        <svg class="h-4 w-8 sm:h-6 sm:w-12" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="10.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="13.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="4.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="13.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="16.5" cy="10" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="4.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="7.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="10.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="7.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="25.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="28.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="19.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="28.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="31.5" cy="10" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="19.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="22.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="25.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-          <circle cx="22.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
-        </svg>
-      </span>
-      <span class="scramble-target transition-colors">{project.name}</span>
-    </h3>
-    <span class="project-link -mt-3 sm:m-0 font-pixel-line text-sm md:text-3xl tracking-tight transition-colors">{shortenedUrl}</span>
-  </div>
-  <div class="project-image__container -mt-1.5 sm:mt-0 relative aspect-video w-full origin-top-right overflow-visible">
-    <Image class="project-image top-0 right-0 absolute w-full h-full object-cover " src={project.image} alt={`${t("work.imageAlt")} ${project.name}`} height={720} width={1280} loading="lazy" decoding="async" />
+<a href={project.link} class="project group grid w-full gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-y-6">
+  <p class="project-bar text-sm opacity-80 select-none tracking-widest font-pixel whitespace-nowrap overflow-hidden lg:col-span-2" aria-hidden="true">{"━".repeat(400)}</p>
+  <div class="project-image__container relative aspect-video w-full overflow-hidden">
+    <Image class="absolute inset-0 w-full h-full object-cover" src={project.image} alt={`${t("work.imageAlt")} ${project.name}`} height={720} width={1280} loading="lazy" decoding="async" />
+    <canvas class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
     <div class="absolute bottom-0 right-0 sm:bottom-2 sm:right-2 flex p-1.5 pr-0 pb-0 sm:p-1.5 gap-0.5 bg-white">
       <ul class="flex flex-wrap h-6 sm:h-6.5 gap-0.5">
         {project.stack.map((item) => <li class="px-1.5 sm:px-2 flex items-center text-xs bg-black text-white font-medium">{item}</li>)}
@@ -150,8 +124,80 @@ const t = useTranslations(lang);
       </svg>
     </div>
   </div>
-  <div class="pt-4 font-geist tracking-tight text-xl">{project.description[lang]}</div>
+  <div class="flex min-w-0 flex-col justify-between gap-5">
+    <div class="flex flex-col items-start gap-2">
+      <h3 class="flex items-center text-3xl xl:text-4xl tracking-tight font-pixel whitespace-nowrap">
+        <span class="h-6 w-fit flex items-center">
+          <svg class="h-4 w-8 sm:h-6 sm:w-12" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="13.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="4.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="13.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="16.5" cy="10" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="4.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="7.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="10.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="7.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="25.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="28.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="19.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="28.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="31.5" cy="10" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="19.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="22.5" cy="4" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="25.5" cy="13" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+            <circle cx="22.5" cy="16" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
+          </svg>
+        </span>
+        <span class="scramble-target">{project.name}</span>
+      </h3>
+      <span class="project-link relative py-2 font-pixel-line text-2xl sm:text-3xl tracking-tight whitespace-nowrap"><span class="scramble-target">{shortenedUrl}</span></span>
+    </div>
+    <p class="text-xl leading-snug tracking-tight text-pretty">{project.description[lang]}</p>
+  </div>
 </a>
+
+<style>
+  .project-bar {
+    transition: clip-path 900ms steps(24);
+  }
+  .project-bar:global(.is-waiting) {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Same bars as the nav's current section */
+  .project-link::before,
+  .project-link::after {
+    content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+    position: absolute;
+    inset-inline: 0;
+    overflow: hidden;
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    line-height: 0.625rem;
+    letter-spacing: 0.1em;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 300ms steps(8);
+  }
+  .project-link::before {
+    top: 0;
+  }
+  .project-link::after {
+    bottom: 0;
+  }
+  .project:is(:hover, :focus-visible) .project-link::before,
+  .project:is(:hover, :focus-visible) .project-link::after {
+    clip-path: inset(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-bar,
+    .project-link::before,
+    .project-link::after {
+      transition: none;
+    }
+  }
+</style>
 
 <style is:global>
   .scrambled {
@@ -164,55 +210,34 @@ const t = useTranslations(lang);
   import gsap from "gsap";
   import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { initAsciiReveal } from "./asciiReveal";
 
   gsap.registerPlugin(ScrambleTextPlugin, ScrollTrigger);
 
-  function scramble(target: HTMLElement, index: number) {
-    const text = target.textContent ?? "";
-    const isH3 = index % 2 === 0;
+  document.querySelectorAll<HTMLElement>(".project-image__container").forEach(initAsciiReveal);
 
-    gsap.to(target, {
-      duration: isH3 ? 1.4 : 2,
-
-      scrambleText: {
-        text,
-        chars: "upperCase",
-        speed: 0.8,
-        oldClass: "scrambled",
-      },
-      scrollTrigger: {
-        trigger: target,
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLElement>(".project-bar").forEach((bar) => {
+      bar.classList.add("is-waiting");
+      ScrollTrigger.create({
+        trigger: bar,
         start: "top 85%",
         once: true,
-      },
+        onEnter: () => bar.classList.remove("is-waiting"),
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>(".project .scramble-target").forEach((target, index) => {
+      gsap.to(target, {
+        duration: index % 2 === 0 ? 1.4 : 2, // name, then URL
+        scrambleText: {
+          text: target.textContent ?? "",
+          chars: "upperCase",
+          speed: 0.8,
+          oldClass: "scrambled",
+        },
+        scrollTrigger: { trigger: target, start: "top 85%", once: true },
+      });
     });
   }
-
-  const targets = window.matchMedia("(max-width: 767px)").matches ? document.querySelectorAll(".scramble-target") : document.querySelectorAll(".scramble-target, .project-link");
-  const images = document.querySelectorAll(".project-image__container");
-  targets.forEach((target, index) => {
-    scramble(target as HTMLElement, index);
-  });
-
-  function scaleFromTop(image: Element) {
-    gsap.fromTo(
-      image,
-      { scale: 0 },
-      {
-        scale: 1,
-        duration: 2,
-        stagger: 0.15,
-        ease: "expo.inOut",
-        scrollTrigger: {
-          trigger: image,
-          start: "top 85%",
-          once: true,
-        },
-      },
-    );
-  }
-
-  images.forEach((image) => {
-    scaleFromTop(image);
-  });
 </script>

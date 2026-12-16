@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/layout.astro";
 import HeroSection from "./hero/heroSection.astro";
-import TrashBin from "./miscellaneous-section/trashBin.astro";
+import ChromeIcon from "./intro/chromeIcon.astro";
 import ScatteredGrid from "./skills/scatteredGrid.astro";
 import SkillTable from "./skills/skillTable.astro";
 import DotIcon from "./skills/dotIcon.astro";
@@ -34,7 +34,7 @@ const postsRecent = (await getCollection("blog")).sort(
       <p class="text-[28px] leading-[1.15] tracking-tight w-full">{t("intro.text")}</p>
     </div>
     <div class="lg:h-full min-h-92 md:min-h-64 lg:min-h-auto w-full relative overflow-hidden">
-      <TrashBin />
+      <ChromeIcon />
     </div>
   </section>
   <section data-nav-theme="dark" class="bg-black px-4 py-8 sm:px-12 w-full text-white sm:py-18 overflow-hidden">

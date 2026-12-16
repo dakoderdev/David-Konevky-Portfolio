@@ -1,0 +1,16 @@
+<div id="intro-icon" class="absolute inset-0">
+  <canvas id="intro-gl" class="block h-full w-full pointer-events-none" aria-hidden="true"></canvas>
+</div>
+
+<script>
+  import { initChromeIcon } from "./chromeIcon";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("#intro-gl");
+  const host = document.querySelector<HTMLElement>("#intro-icon");
+  if (canvas && host) {
+    const dispose = initChromeIcon(canvas, host);
+    // Without WebGL2 the column stays plain white, like the hero.
+    if (dispose) window.addEventListener("pagehide", dispose, { once: true });
+    else canvas.remove();
+  }
+</script>

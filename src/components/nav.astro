@@ -7,14 +7,14 @@ const t = useTranslations(lang);
 const otherLang = lang === "en" ? "es" : "en";
 ---
 
-<header class="font-pixel">
-  <nav id="site-nav" class="fixed z-990 top-0 sm:bottom-5 inset-x-0 sm:inset-auto sm:w-auto sm:left-1/2 sm:-translate-x-1/2 flex justify-between sm:justify-start items-center gap-3 sm:gap-3 p-3 sm:p-3 transition-colors duration-300 bg-transparent sm:bg-white">
-    <a href={localizePath("/", lang)} id="nav-logo" class="max-sm:flex max-sm:items-center max-sm:justify-center max-sm:bg-white z-995 max-sm:p-3 sm:pl-2.5 transition-colors duration-300">
-          <svg id="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 78" class="h-4 w-auto fill-black transition-colors duration-300" data-astro-cid-l3rxwkef=""> <path d="m116.87,39.08C116.87,17.59,99.48.16,78,.09h0S0,.08,0,.08v78h78c21.48-.07,38.87-17.51,38.87-39Z" data-astro-cid-l3rxwkef=""></path> <rect x="117" width="39" height="78" data-astro-cid-l3rxwkef=""></rect> <polygon points="234 0 195 0 156 39 195 78 234 78 195 39 234 0" data-astro-cid-l3rxwkef=""></polygon> </svg>
+<header id="site-header" class="font-pixel">
+  <nav id="site-nav" data-theme="light" class="fixed z-990 top-0 sm:bottom-5 inset-x-0 sm:inset-auto sm:w-auto sm:left-1/2 sm:-translate-x-1/2 flex justify-between sm:justify-start items-center sm:gap-3 py-1 pl-1 pr-1.5 sm:p-3 transition-colors duration-300">
+    <a href={localizePath("/", lang)} id="nav-logo" aria-label="David Konevky" class="max-sm:flex max-sm:items-center max-sm:h-11 max-sm:px-3 z-995 sm:pl-2.5">
+          <svg id="nav-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 234 78" class="h-4 w-auto fill-current" data-astro-cid-l3rxwkef=""> <path d="m116.87,39.08C116.87,17.59,99.48.16,78,.09h0S0,.08,0,.08v78h78c21.48-.07,38.87-17.51,38.87-39Z" data-astro-cid-l3rxwkef=""></path> <rect x="117" width="39" height="78" data-astro-cid-l3rxwkef=""></rect> <polygon points="234 0 195 0 156 39 195 78 234 78 195 39 234 0" data-astro-cid-l3rxwkef=""></polygon> </svg>
     </a>
-    <div id="nav-menu-wrapper" class="relative max-sm:bg-white transition-colors duration-300">
-      <button id="nav-hamburger" type="button" aria-label={t("nav.toggleMenu")} aria-expanded="false" class="relative z-995 sm:hidden flex items-center justify-center size-10 text-black transition-colors duration-300">
-        <svg class="hamburger-icon-open absolute size-6 fill-current"  viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div id="nav-menu-wrapper">
+      <button id="nav-hamburger" type="button" aria-label={t("nav.toggleMenu")} aria-expanded="false" aria-controls="nav-menu" class="relative z-995 sm:hidden flex items-center justify-center size-11">
+        <svg class="hamburger-icon-open absolute size-5 fill-current"  viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="20.5" cy="11.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
           <circle cx="20.5" cy="20.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
           <circle cx="17.5" cy="11.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
@@ -37,7 +37,7 @@ const otherLang = lang === "en" ? "es" : "en";
           <circle cx="17.5" cy="2.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
           <circle cx="20.5" cy="2.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
         </svg>
-        <svg class="hamburger-icon-close absolute size-6 fill-current opacity-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="hamburger-icon-close absolute size-5 fill-current opacity-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="20.5" cy="20.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
           <circle cx="17.5" cy="5.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
           <circle cx="14.5" cy="8.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
@@ -53,27 +53,27 @@ const otherLang = lang === "en" ? "es" : "en";
           <circle cx="20.5" cy="2.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
         </svg>
       </button>
-      <ul id="nav-menu" class="nav-menu-panel flex-col sm:flex-row sm:relative sm:mt-0 sm:bg-transparent sm:shadow-none sm:p-0 max-sm:bg-white transition-colors duration-300">
+      <ul id="nav-menu" class="flex">
         <li>
-          <a id="home" data-shortcut={t("nav.homeKey")} href={localizePath("/#hero-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3" aria-current={!isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.homeKey")}]</kbd> {t("nav.home")}</a>
+          <a id="home" data-shortcut={t("nav.homeKey")} href={localizePath("/#hero-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center" aria-current={!isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.homeKey")}]</kbd> {t("nav.home")}</a>
         </li>
         <li>
-          <a id="work" data-shortcut={t("nav.workKey")} href={localizePath("/#work-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3"><kbd class="font-doto hidden md:inline-block">[{t("nav.workKey")}]</kbd> {t("nav.work")}</a>
+          <a id="work" data-shortcut={t("nav.workKey")} href={localizePath("/#work-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center"><kbd class="font-doto hidden md:inline-block">[{t("nav.workKey")}]</kbd> {t("nav.work")}</a>
         </li>
         <li>
-          <a id="blog" data-shortcut={t("nav.blogKey")} href="/blog/" class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3" aria-current={isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.blogKey")}]</kbd> {t("nav.blog")}</a>
+          <a id="blog" data-shortcut={t("nav.blogKey")} href="/blog/" class="py-1 px-3 text-nowrap flex gap-1 items-center" aria-current={isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.blogKey")}]</kbd> {t("nav.blog")}</a>
         </li>
         <li>
-          <a id="contact" data-shortcut={t("nav.contactKey")} href="#contact-section" class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3"><kbd class="font-doto hidden md:inline-block">[{t("nav.contactKey")}]</kbd> {t("nav.contact")}</a>
+          <a id="contact" data-shortcut={t("nav.contactKey")} href="#contact-section" class="py-1 px-3 text-nowrap flex gap-1 items-center"><kbd class="font-doto hidden md:inline-block">[{t("nav.contactKey")}]</kbd> {t("nav.contact")}</a>
         </li>
         <li class="max-sm:hidden">
-          <a href={localizePath("/", otherLang)} hreflang={otherLang} lang={otherLang} aria-label={t("nav.switchLangLabel")} class="py-1 px-3 font-doto text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3">{t("nav.switchLang")}</a>
+          <a href={localizePath("/", otherLang)} hreflang={otherLang} lang={otherLang} aria-label={t("nav.switchLangLabel")} class="py-1 px-3 font-doto text-nowrap flex gap-1 items-center">{t("nav.switchLang")}</a>
         </li>
       </ul>
     </div>
   </nav>
-  <div id="site-links" class="fixed z-995 bottom-3 left-3 sm:bottom-auto top-auto sm:top-2.5 sm:left-2.5 flex gap-2.5">
-    <a href="https://github.com/dakoderdev" class="site-link bg-white items-center backdrop-blur-xs p-2 pr-2.5 sm:p-1 sm:pr-1.5 flex gap-2.5 transition-colors duration-300">
+  <div id="site-links" data-theme="light" class="fixed z-995 sm:top-2.5 sm:left-2.5 flex sm:gap-2.5">
+    <a href="https://github.com/dakoderdev" class="site-link items-center max-sm:h-11 max-sm:px-3 sm:p-1 sm:pr-1.5 flex gap-2 sm:gap-2.5">
       <svg class="size-5 sm:size-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path
           d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.292-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
@@ -81,7 +81,7 @@ const otherLang = lang === "en" ? "es" : "en";
       </svg>
       <p class="text-xs">Github</p>
     </a>
-    <a href="/curriculums/David-Konevky_Front-End_Developer_CV.pdf" target="_blank" class="site-link bg-white items-center backdrop-blur-xs p-2 pr-2.5 sm:p-1 sm:pr-1.5 flex gap-2.5 transition-colors duration-300">
+    <a href="/curriculums/David-Konevky_Front-End_Developer_CV.pdf" target="_blank" class="site-link items-center max-sm:h-11 max-sm:px-3 sm:p-1 sm:pr-1.5 flex gap-2 sm:gap-2.5">
       <svg class="size-5 sm:size-4" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="12" cy="7.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"></circle>
         <circle cx="18" cy="7.5" r="1.125" fill="currentColor" stroke="currentColor" stroke-width="0.25"></circle>
@@ -107,30 +107,70 @@ const otherLang = lang === "en" ? "es" : "en";
 
       <p class="text-xs">CV</p>
     </a>
-    <a href={localizePath("/", otherLang)} hreflang={otherLang} lang={otherLang} class="site-link sm:hidden bg-white items-center backdrop-blur-xs p-2 px-2.5 flex transition-colors duration-300">
+    <a href={localizePath("/", otherLang)} hreflang={otherLang} lang={otherLang} class="site-link sm:hidden items-center h-11 px-3 flex">
       <p class="text-xs">{t("nav.switchLangLabel")}</p>
     </a>
   </div>
 </header>
 
 <style>
+  /* The nav and the links sit on opposite edges of the screen, so each one
+     takes its theme from the section behind it. */
+  #site-nav,
+  #site-links {
+    --bg: white;
+    --fg: black;
+    color: var(--fg);
+  }
+  #site-nav[data-theme="dark"],
+  #site-links[data-theme="dark"] {
+    --bg: black;
+    --fg: white;
+  }
+
+  #site-nav {
+    background-color: var(--bg);
+  }
+
+  .site-link {
+    background-color: var(--bg);
+    transition:
+      background-color 300ms,
+      color 300ms;
+  }
+
+  #site-header :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  #site-header :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
+  /* Presses invert, with no fade, like a pixel switching on. */
+  .site-link:active {
+    background-color: var(--fg);
+    color: var(--bg);
+    transition-duration: 0s;
+  }
+  @media (hover: hover) {
+    .site-link:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+      transition-duration: 0s;
+    }
+  }
+
   .hamburger-icon-open,
   .hamburger-icon-close {
-    transition: opacity 300ms ease-in-out;
+    transition: opacity 200ms steps(3);
   }
-
-  #nav-hamburger.nav-hamburger-open .hamburger-icon-open {
+  #nav-hamburger[aria-expanded="true"] .hamburger-icon-open,
+  #nav-hamburger[aria-expanded="false"] .hamburger-icon-close {
     opacity: 0;
   }
-  #nav-hamburger.nav-hamburger-open .hamburger-icon-close {
+  #nav-hamburger[aria-expanded="true"] .hamburger-icon-close {
     opacity: 1;
-  }
-  #nav-hamburger:not(.nav-hamburger-open) .hamburger-icon-close {
-    opacity: 0;
-  }
-
-  .nav-menu-panel {
-    display: flex;
   }
 
   /* Current section: the same bar of characters that frames Education. */
@@ -139,7 +179,7 @@ const otherLang = lang === "en" ? "es" : "en";
   }
   #nav-menu a::before,
   #nav-menu a::after {
-    content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+    content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
     position: absolute;
     inset-inline: 0.75rem;
     overflow: hidden;
@@ -163,109 +203,155 @@ const otherLang = lang === "en" ? "es" : "en";
   }
 
   @media (max-width: 639.98px) {
+    /* TWEAK: for everything fixed on mobile, the distance from the screen edges
+       (0 = flush) and the gap between the bottom buttons. */
+    #site-header {
+      --edge: 0rem;
+      --button-gap: 0.5rem;
+    }
+
+    /* The logo and menu button always invert what's behind them, so only the box
+       behind each one fades in on scroll. The nav must not be a stacking context here,
+       or they would blend with the nav instead of the page. */
+    #site-nav {
+      position: static;
+      padding: 0;
+      background-color: transparent;
+    }
+    #site-nav::before,
+    #site-nav::after {
+      content: "";
+      position: fixed;
+      top: var(--edge);
+      z-index: 989;
+      height: 2.75rem;
+      background-color: var(--bg);
+      border: 1px solid color-mix(in srgb, var(--fg) 15%, var(--bg));
+      transition:
+        opacity 300ms,
+        background-color 300ms,
+        border-color 300ms;
+    }
+    /* Same spots and sizes as the logo and menu button below. */
+    #site-nav::before {
+      left: var(--edge);
+      width: 4.5rem;
+    }
+    #site-nav::after {
+      right: var(--edge);
+      width: 2.75rem;
+    }
+    #site-header:not(.is-scrolled) #site-nav::before,
+    #site-header:not(.is-scrolled) #site-nav::after {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #nav-logo,
+    #nav-hamburger {
+      position: fixed;
+      top: var(--edge);
+      color: white;
+      mix-blend-mode: difference;
+    }
+    #nav-logo {
+      left: var(--edge);
+    }
+    #nav-hamburger {
+      right: var(--edge);
+    }
+    #nav-hamburger:active {
+      background-color: white;
+      color: black;
+    }
+
+    #nav-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      height: 100dvh;
+      flex-direction: column;
+      /* "safe" keeps the first link reachable when a short screen has to scroll. */
+      justify-content: safe center;
+      gap: 0.5rem;
+      /* Clears the bar above and the site links below. */
+      padding: 5rem 1rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background-color: var(--bg);
+      visibility: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 320ms steps(10),
+        visibility 0s 320ms,
+        background-color 300ms;
+    }
+    .menu-open #nav-menu {
+      visibility: visible;
+      clip-path: inset(0);
+      transition-delay: 0s;
+    }
+
+    #nav-menu a {
+      padding: 1rem 0;
+      font-size: 2.25rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
     #nav-menu a::before,
     #nav-menu a::after {
       inset-inline: 0;
     }
-
-    .nav-menu-panel {
-      position: fixed;
-      top: -0.75rem;
-      right: -0.75rem;
-      bottom: -0.75rem;
-      height: calc(100dvh + 1.5rem);
-      width: 78vw;
-      max-width: 22rem;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      gap: 1.5rem;
-      padding: 2rem;
-      transform: translateX(100%);
-      transition: transform 320ms ease-in-out;
-      z-index: 990;
+    /* The frame draws itself once the menu has opened. */
+    #site-header:not(.menu-open) #nav-menu a::before,
+    #site-header:not(.menu-open) #nav-menu a::after {
+      clip-path: inset(0 100% 0 0);
+    }
+    .menu-open #nav-menu a::before,
+    .menu-open #nav-menu a::after {
+      transition-delay: 240ms;
+    }
+    #nav-menu a:active {
+      background-color: var(--fg);
+      color: var(--bg);
     }
 
-    .nav-menu-panel.nav-menu-open {
-      transform: translateX(0);
+    #site-links {
+      bottom: var(--edge);
+      left: var(--edge);
+      gap: var(--button-gap);
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* An inset line instead of a border, so icons line up with the logo above. */
+    .site-link {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 15%, var(--bg));
+    }
+    /* Out of the way while reading down, and at the footer, which has the same links. */
+    #site-header:is(.links-hidden, .at-footer):not(.menu-open) #site-links:not(:focus-within) {
+      transform: translateY(calc(100% + 1rem));
+    }
+    /* Over the open menu, the links match the menu instead of the page. */
+    .menu-open:has(#site-nav[data-theme="light"]) #site-links {
+      --bg: white;
+      --fg: black;
+    }
+    .menu-open:has(#site-nav[data-theme="dark"]) #site-links {
+      --bg: black;
+      --fg: white;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #nav-menu,
+    #nav-menu a::before,
+    #nav-menu a::after,
+    #site-links,
+    .hamburger-icon-open,
+    .hamburger-icon-close {
+      transition: none !important;
     }
   }
 </style>
-
-<script>
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>("#site-nav ul a");
-
-  // Shortcut letters come from each link's data-shortcut, so they follow the page language
-  const keyMap: Record<string, string> = {};
-  navLinks.forEach((link) => {
-    if (link.dataset.shortcut) keyMap[link.dataset.shortcut.toLowerCase()] = link.id;
-  });
-
-  function setSelected(id: string) {
-    navLinks.forEach((link) => {
-      if (link.id === id) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  }
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      setSelected(link.id);
-      closeMenu();
-    });
-  });
-
-  const hamburger = document.getElementById("nav-hamburger");
-  const menu = document.getElementById("nav-menu");
-
-  function closeMenu() {
-    menu?.classList.remove("nav-menu-open");
-    hamburger?.setAttribute("aria-expanded", "false");
-    hamburger?.classList.remove("nav-hamburger-open");
-  }
-
-  function openMenu() {
-    menu?.classList.add("nav-menu-open");
-    hamburger?.setAttribute("aria-expanded", "true");
-    hamburger?.classList.add("nav-hamburger-open");
-  }
-
-  hamburger?.addEventListener("click", () => {
-    const isOpen = hamburger.getAttribute("aria-expanded") === "true";
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    const target = e.target as HTMLElement;
-    if (!target.closest("#nav-menu-wrapper")) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-    const target = e.target as HTMLElement;
-    if (target.closest("input, textarea, select, [contenteditable='true']")) return;
-
-    const id = keyMap[e.key.toLowerCase()];
-    if (!id) return;
-
-    const link = document.getElementById(id);
-    if (link instanceof HTMLAnchorElement) {
-      e.preventDefault();
-      setSelected(id);
-      link.click();
-    }
-  });
-</script>
 
 <script>
   import gsap from "gsap";
@@ -273,114 +359,143 @@ const otherLang = lang === "en" ? "es" : "en";
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const nav = document.getElementById("site-nav");
-  const navIcon = document.getElementById("nav-icon");
-  const navLogo = document.getElementById("nav-logo");
-  const navMenuWrapper = document.getElementById("nav-menu-wrapper");
-  const navMenu = document.getElementById("nav-menu");
-  const hamburger = document.getElementById("nav-hamburger");
-  const siteLinks = document.querySelectorAll<HTMLAnchorElement>(".site-link");
+  const header = document.getElementById("site-header")!;
+  const nav = document.getElementById("site-nav")!;
+  const logo = document.getElementById("nav-logo")!;
+  const siteLinks = document.getElementById("site-links")!;
+  const hamburger = document.getElementById("nav-hamburger")!;
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>("#nav-menu a");
 
-  if (nav && navIcon) {
-    const LIGHT = {
-      navBg: "sm:bg-white",
-      squareBg: "max-sm:bg-white",
-      menuBg: "max-sm:bg-white",
-      navText: "text-black",
-      iconFill: "fill-black",
-      linkBg: "bg-white",
-    };
-    const DARK = {
-      navBg: "sm:bg-black",
-      squareBg: "max-sm:bg-black",
-      menuBg: "max-sm:bg-black",
-      navText: "text-white",
-      iconFill: "fill-white",
-      linkBg: "bg-black",
-    };
-
-    const setTheme = (theme: "light" | "dark") => {
-      const from = theme === "dark" ? LIGHT : DARK;
-      const to = theme === "dark" ? DARK : LIGHT;
-
-      nav.classList.remove(from.navText);
-      nav.classList.add(to.navText);
-
-      nav.classList.remove(from.navBg);
-      nav.classList.add(to.navBg);
-
-      [navLogo, navMenuWrapper].forEach((el) => {
-        el?.classList.remove(from.squareBg);
-        el?.classList.add(to.squareBg);
-      });
-
-      navMenu?.classList.remove(from.menuBg);
-      navMenu?.classList.add(to.menuBg);
-
-      navIcon.classList.remove(from.iconFill);
-      navIcon.classList.add(to.iconFill);
-
-      hamburger?.classList.remove(from.navText);
-      hamburger?.classList.add(to.navText);
-
-      siteLinks.forEach((link) => {
-        link.classList.remove(from.linkBg, from.navText);
-        link.classList.add(to.linkBg, to.navText);
-      });
-    };
-
-    // The nav is fixed to the viewport, so its center is a stable screen-space
-    // line: whichever section covers that line at any scroll position decides
-    // the theme.
-    const getNavCenter = () => {
-      const rect = nav.getBoundingClientRect();
-      return rect.top + rect.height / 2;
-    };
-
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>("#site-nav ul a");
-
-    const setSelected = (id: string) => {
-      navLinks.forEach((link) => {
-        if (link.id === id) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    };
-
-    // Some nav links (like Blog) point to a dedicated page rather than an
-    // in-page hash, but still have a corresponding section on the homepage
-    // that should highlight them while scrolled into view.
-    const sectionOverrides: Record<string, string> = {
-      blog: "#blog-section",
-    };
-
+  function setSelected(id: string) {
     navLinks.forEach((link) => {
-      const hash = sectionOverrides[link.id] ?? new URL(link.href, location.href).hash;
-      const section = hash ? document.querySelector<HTMLElement>(hash) : null;
-      if (!section) return;
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: () => `top ${getNavCenter()}px`,
-        end: () => `bottom ${getNavCenter()}px`,
-        onEnter: () => setSelected(link.id),
-        onEnterBack: () => setSelected(link.id),
-        invalidateOnRefresh: true,
-      });
-    });
-
-    const themedSections = document.querySelectorAll<HTMLElement>("[data-nav-theme]");
-
-    themedSections.forEach((section) => {
-      const theme = section.dataset.navTheme === "dark" ? "dark" : "light";
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: () => `top ${getNavCenter()}px`,
-        end: () => `bottom ${getNavCenter()}px`,
-        onEnter: () => setTheme(theme),
-        onEnterBack: () => setTheme(theme),
-        invalidateOnRefresh: true,
-      });
+      if (link.id === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
+
+  // --- Mobile menu ---
+
+  const isMenuOpen = () => header.classList.contains("menu-open");
+
+  function setMenu(open: boolean) {
+    if (open === isMenuOpen()) return;
+    header.classList.toggle("menu-open", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    // The menu covers the page, so keep focus and screen readers out of it
+    for (const el of document.body.children) {
+      if (el !== header && el instanceof HTMLElement) el.inert = open;
+    }
+  }
+
+  hamburger.addEventListener("click", () => setMenu(!isMenuOpen()));
+  logo.addEventListener("click", () => setMenu(false));
+  window.matchMedia("(min-width: 640px)").addEventListener("change", () => setMenu(false));
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (link.id) setSelected(link.id);
+      setMenu(false);
+    });
+  });
+
+  // --- Keyboard ---
+
+  // Shortcut letters come from each link's data-shortcut, so they follow the page language
+  const shortcuts = new Map<string, HTMLAnchorElement>();
+  navLinks.forEach((link) => {
+    if (link.dataset.shortcut) shortcuts.set(link.dataset.shortcut.toLowerCase(), link);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isMenuOpen()) {
+      setMenu(false);
+      hamburger.focus();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    const target = e.target as HTMLElement;
+    if (target.closest("input, textarea, select, [contenteditable='true']")) return;
+
+    const link = shortcuts.get(e.key.toLowerCase());
+    if (!link) return;
+    e.preventDefault();
+    link.click();
+  });
+
+  // --- Scroll state (only styled on mobile) ---
+
+  let lastY = window.scrollY;
+
+  function onScroll() {
+    const y = Math.max(0, window.scrollY);
+    header.classList.toggle("is-scrolled", y > 8);
+    // Ignore tiny moves so the links don't flicker under a resting thumb
+    if (y > 80 && Math.abs(y - lastY) < 8) return;
+    header.classList.toggle("links-hidden", y > 80 && y > lastY);
+    lastY = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const footer = document.getElementById("contact-section");
+  if (footer) {
+    new IntersectionObserver(([entry]) => {
+      header.classList.toggle("at-footer", entry.isIntersecting);
+    }).observe(footer);
+  }
+
+  // --- Section tracking ---
+
+  // Both bars are fixed to the viewport, so their centers are stable
+  // screen-space lines: whichever section covers the line at any scroll
+  // position decides the theme. The logo stands in for the nav, which has no box
+  // of its own on mobile; offsetTop ignores the links' hide transform.
+  const getCenter = (bar: HTMLElement) => {
+    if (bar === siteLinks) return bar.offsetTop + bar.offsetHeight / 2;
+    const rect = logo.getBoundingClientRect();
+    return rect.top + rect.height / 2;
+  };
+
+  // TWEAK: how many px below the center of the mobile logo/menu boxes their
+  // dark/light switch happens. Higher = earlier when scrolling down. The boxes are
+  // 44px tall, so 0 switches at their center and 22 as soon as a section touches
+  // their bottom edge.
+  const TOP_BOXES_THEME_LEAD = 22;
+
+  const mobile = window.matchMedia("(max-width: 639.98px)");
+  const getThemeLine = (bar: HTMLElement) =>
+    getCenter(bar) + (bar === nav && mobile.matches ? TOP_BOXES_THEME_LEAD : 0);
+
+  function onSectionAt(getLine: () => number, section: HTMLElement, callback: () => void) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: () => `top ${getLine()}px`,
+      end: () => `bottom ${getLine()}px`,
+      onEnter: callback,
+      onEnterBack: callback,
+      invalidateOnRefresh: true,
+    });
+  }
+
+  // Some nav links (like Blog) point to a dedicated page rather than an
+  // in-page hash, but still have a corresponding section on the homepage
+  // that should highlight them while scrolled into view.
+  const sectionOverrides: Record<string, string> = {
+    blog: "#blog-section",
+  };
+
+  navLinks.forEach((link) => {
+    const hash = sectionOverrides[link.id] ?? new URL(link.href, location.href).hash;
+    const section = hash ? document.querySelector<HTMLElement>(hash) : null;
+    if (section) onSectionAt(() => getCenter(nav), section, () => setSelected(link.id));
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-nav-theme]").forEach((section) => {
+    const theme = section.dataset.navTheme === "dark" ? "dark" : "light";
+    for (const bar of [nav, siteLinks]) {
+      onSectionAt(() => getThemeLine(bar), section, () => (bar.dataset.theme = theme));
+    }
+  });
 </script>

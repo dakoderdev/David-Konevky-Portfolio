@@ -64,7 +64,7 @@ const postsRecent = (await getCollection("blog")).sort(
           <p class="text-[28px] leading-[1.15] tracking-tight w-full">{t("blog.text")}</p>
         </div>
       </div>
-      <div class="w-auto h-72 pt-4 sm:pt-0 sm:h-auto overflow-hidden sm:overflow-visible">
+      <div class="w-auto h-72 pt-4 sm:pt-0 sm:h-auto overflow-clip sm:overflow-visible">
         <BlogIcon />
       </div>
     </div>

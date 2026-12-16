@@ -2,51 +2,39 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PNG } from "pngjs";
-
-interface Weights {
-  square?: number;
-  ringCircle?: number;
-  fullCircle?: number;
-}
+import { blackDot, shadedDot } from "../asciiDots";
+import { DOTS, HORNS, drawFingers, isFinger } from "./handFingers";
 
 interface Props {
   rows?: number;
   cols?: number;
   class?: string;
-  /** Gap between cells, as a fraction of a single cell's size (e.g. 0.0005 = 0.05%). */
-  gapRatio?: number;
-  /** Relative weights for the three "dark" cell types. Don't need to sum to 1. */
-  weights?: Weights;
   /** Optional seed for a reproducible layout; omit for a random one each render. */
   seed?: number;
   /** Path (relative to /public) to the image the grid maps its cells onto. */
   image?: string;
   /**
    * Fraction (0-1) of the luminance range treated as "extreme": a pixel
-   * darker than 255 * (1 - extremeRatio) always becomes a solid square,
-   * a pixel lighter than 255 * extremeRatio always becomes empty.
-   * Everything in between is picked randomly from `weights`.
+   * darker than 255 * (1 - extremeRatio) becomes a black square, a pixel
+   * lighter than 255 * extremeRatio stays empty. Everything in between
+   * becomes a character, heavier the darker it is.
    */
   extremeRatio?: number;
-  /** How many alternate layouts to precompute and crossfade between client-side. */
+  /** How many alternate palm textures to precompute and swap between client-side. */
   variantCount?: number;
-  /** Seconds between crossfades. */
+  /** Seconds between palm textures. */
   cycleSeconds?: number;
 }
 
 const {
   rows = 66,
   cols = 63,
-  gapRatio = 0.075,
-  weights = {},
   seed,
   image = "/map/hell-yeah.png",
   extremeRatio = 0.90,
   variantCount = 4,
   cycleSeconds = 1,
 } = Astro.props;
-
-const { square = 0.05, ringCircle = 0.32, fullCircle = 0.16 } = weights;
 
 // mulberry32 PRNG, used only when a seed is provided so the layout can be reproducible.
 function mulberry32(a: number) {
@@ -59,25 +47,8 @@ function mulberry32(a: number) {
   };
 }
 
-type CellType = "square" | "ringCircle" | "fullCircle" | "empty";
-
-const totalDarkWeight = square + ringCircle + fullCircle;
-
-function makePickDarkCellType(random: () => number) {
-  return function pickDarkCellType(): CellType {
-    let r = random() * totalDarkWeight;
-    if ((r -= square) < 0) return "square";
-    if ((r -= ringCircle) < 0) return "ringCircle";
-    return "fullCircle";
-  };
-}
-
-const gap = gapRatio;
-const cellSize = 1 - gap;
-const inset = gap / 2;
-
-// Sample the source image on a rows x cols grid: dark pixels become one of the
-// three "ink" cell types, white/light pixels become empty cells.
+// Sample the source image on a rows x cols grid: dark pixels become
+// black squares, shaded ones characters, and white/light ones stay empty.
 const imagePath = path.join(process.cwd(), "public", image);
 const png = PNG.sync.read(fs.readFileSync(imagePath));
 
@@ -106,159 +77,71 @@ function sampleLuminance(row: number, col: number): number {
   return count > 0 ? total / count : 255;
 }
 
-// Luminance in the darkest/lightest `extremeRatio` fraction of the range is
-// forced to a solid square / empty cell; everything in between is picked
-// randomly from `weights`.
-const hybridDarkCutoff = 255 * (1 - extremeRatio);
-const hybridLightCutoff = 255 * extremeRatio;
+const blackCutoff = 255 * (1 - extremeRatio);
+const whiteCutoff = 255 * extremeRatio;
 
-// Precompute the luminance-derived "extreme" outcome (always square/empty)
-// once, since it doesn't depend on randomness and is shared by every variant.
-const luminances: number[] = [];
+// Black squares never change, so every palm texture shares them.
+let squares = "";
+let squareChars = "";
+const shaded: { col: number; row: number; ink: number }[] = [];
 for (let row = 0; row < rows; row++) {
   for (let col = 0; col < cols; col++) {
-    luminances.push(sampleLuminance(row, col));
-  }
-}
-
-const num = (n: number) => Number(n.toFixed(3));
-
-function circlePath(col: number, row: number, radius: number) {
-  const r = num(radius);
-  const d = num(r * 2);
-  return `M${num(col + 0.5 - r)} ${row + 0.5}a${r} ${r} 0 1 0 ${d} 0a${r} ${r} 0 1 0 ${-d} 0z`;
-}
-
-// Each variant is drawn as two paths (filled cells, ring cells). One element per
-// cell meant thousands of SVG nodes, which blocked the page's layout on phones.
-function buildVariant(random: () => number) {
-  const pickDarkCellType = makePickDarkCellType(random);
-  let filled = "";
-  let rings = "";
-  let i = 0;
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      const luminance = luminances[i++];
-      let type: CellType;
-      if (luminance <= hybridDarkCutoff) type = "square";
-      else if (luminance >= hybridLightCutoff) type = "empty";
-      else type = pickDarkCellType();
-
-      if (type === "square") {
-        const size = num(cellSize);
-        filled += `M${num(col + inset)} ${num(row + inset)}h${size}v${size}h${-size}z`;
-      } else if (type === "fullCircle") {
-        filled += circlePath(col, row, cellSize / 2);
-      } else if (type === "ringCircle") {
-        rings += circlePath(col, row, cellSize * 0.395);
-      }
+    // The fingers are drawn apart, so they can move
+    if (isFinger(Math.floor(col / DOTS), Math.floor(row / DOTS))) continue;
+    const luminance = sampleLuminance(row, col);
+    if (luminance <= blackCutoff) {
+      const dot = blackDot(col, row);
+      squares += dot.square;
+      squareChars += dot.char;
+    } else if (luminance < whiteCutoff) {
+      shaded.push({ col, row, ink: 1 - luminance / 255 });
     }
   }
-  return { filled, rings };
 }
+
+// Noise on the shading, so the palm shimmers between textures. Each one is a single
+// path: an element per dot meant thousands of nodes, which blocked layout on phones.
+const NOISE = 0.35;
+const buildVariant = (random: () => number) =>
+  shaded.map(({ col, row, ink }) => shadedDot(col, row, ink + (random() - 0.5) * NOISE)).join("");
 
 const variants = Array.from({ length: Math.max(1, variantCount) }, (_, i) =>
   buildVariant(seed !== undefined ? mulberry32(seed + i) : Math.random)
 );
+const fingers = drawFingers(HORNS);
 ---
 
-<div class="blog-icon-wrap h-85 sm:h-101.5" data-cycle-seconds={cycleSeconds}>
-  {
-    variants.map(({ filled, rings }, variantIndex) => (
-      <svg
-        class="blog-icon h-85 sm:h-101.5"
-        data-variant={variantIndex}
-        style={{ opacity: variantIndex === 0 ? 1 : 0 }}
-        viewBox={`0 0 ${cols} ${rows}`}
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d={filled} fill="black" />
-        <path d={rings} stroke="black" stroke-width={num(cellSize * 0.2)} />
-      </svg>
-    ))
-  }
+<div class="blog-icon-wrap h-85 sm:h-101.5" data-cycle-seconds={cycleSeconds} aria-hidden="true">
+  <svg class="h-full w-auto" viewBox={`0 0 ${cols} ${rows}`} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="black" shape-rendering="crispEdges">
+      <path d={squares} />
+      <path class="finger-squares" d={fingers.squares} />
+    </g>
+    <g stroke="white" stroke-width="0.13">
+      <path d={squareChars} />
+      <path class="finger-chars" d={fingers.chars} />
+    </g>
+    <g stroke="black" stroke-width="0.17">
+      {variants.map((d, i) => <path class="palm" d={d} style={{ opacity: i === 0 ? 1 : 0 }} />)}
+    </g>
+  </svg>
 </div>
 
 <style>
   .blog-icon-wrap {
-    position: relative;
     display: inline-block;
-  }
-
-  .blog-icon-wrap .blog-icon:not(:first-child) {
-    position: absolute;
-    inset: 0;
+    /* --down counts cursor pixels; the drawing is 22 of them tall */
+    transform: translateY(calc(var(--down, 0) * 100% / 22));
   }
 </style>
 
 <script>
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { animateHand } from "./handFingers";
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  document.querySelectorAll<HTMLElement>(".blog-icon-wrap").forEach((wrap) => {
-    gsap.fromTo(
-      wrap,
-      { rotate: 0 },
-      {
-        rotate: 6,
-        duration: 2,
-        delay: 0.4,
-        scrollTrigger: {
-          trigger: wrap,
-          start: "top 85%",
-          once: true,
-        },
-      }
-    );
-
-    const variants = Array.from(wrap.querySelectorAll<SVGElement>(".blog-icon"));
-    if (variants.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const cycleSeconds = Number(wrap.dataset.cycleSeconds) || 2.5;
-    let current = 0;
-    let active = false;
-    let cycleCall: gsap.core.Tween | null = null;
-
-    const stopCycle = () => {
-      active = false;
-      cycleCall?.kill();
-      cycleCall = null;
-    };
-
-    const advance = () => {
-      if (!active) return;
-
-      const next = (current + 1) % variants.length;
-      gsap.set(variants[current], { opacity: 0 });
-      gsap.set(variants[next], { opacity: 1 });
-      current = next;
-      cycleCall = gsap.delayedCall(cycleSeconds, advance);
-    };
-
-    const startCycle = () => {
-      if (active) return;
-
-      active = true;
-      cycleCall = gsap.delayedCall(cycleSeconds, advance);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? startCycle() : stopCycle()),
-      { rootMargin: "150px 0px" }
-    );
-
-    observer.observe(wrap);
-
-    const cleanup = () => {
-      stopCycle();
-      observer.disconnect();
-    };
-
-    document.addEventListener("astro:before-swap", cleanup, { once: true });
-    window.addEventListener("pagehide", cleanup, { once: true });
-  });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLElement>(".blog-icon-wrap").forEach((wrap) => {
+      const stop = animateHand(wrap, Number(wrap.dataset.cycleSeconds) || 1);
+      window.addEventListener("pagehide", stop, { once: true });
+    });
+  }
 </script>

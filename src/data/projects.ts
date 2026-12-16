@@ -1,7 +1,7 @@
 import cef18 from "../assets/projects/cef-18.png";
 import corralonArtesan from "../assets/projects/corralon-artesan.png";
 import showboxd from "../assets/projects/showboxd.png";
-import vinimusic from "../assets/projects/vinimusic.png";
+import vinimusic from "../assets/projects/vinimusic-metro.png";
 
 const PROJECTS = [
     {

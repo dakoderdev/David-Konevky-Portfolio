@@ -10,7 +10,7 @@ const t = useTranslations(lang);
 
 <a href={project.link} class="flex w-full max-w-3xl flex-col gap-1 mb-4 pb-6 first:mb-0">
   <div class="flex flex-col sm:flex-row justify-start sm:justify-between md:justify-start gap-3 sm:items-end pb-2">
-    <h3 class="flex -ml-0.5 sm:ml-0 items-center text-3xl tracking-tight font-pixel font-bold">
+    <h3 class="flex -ml-0.5 sm:ml-0 items-center text-3xl tracking-tight font-pixel">
       <span class="h-6 w-fit flex items-center">
         <svg class="h-4 w-8 sm:h-6 sm:w-12" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="10.5" cy="7" r="1.125" fill="black" stroke="black" stroke-width="0.25"></circle>
@@ -35,7 +35,7 @@ const t = useTranslations(lang);
       </span>
       <span class="scramble-target transition-colors">{project.name}</span>
     </h3>
-    <span class="project-link -mt-3 sm:m-0 font-pixel text-sm md:text-xl tracking-tight opacity-60 transition-colors">{shortenedUrl}</span>
+    <span class="project-link -mt-3 sm:m-0 font-pixel-line text-sm md:text-3xl tracking-tight transition-colors">{shortenedUrl}</span>
   </div>
   <div class="project-image__container -mt-1.5 sm:mt-0 relative aspect-video w-full origin-top-right overflow-visible">
     <Image class="project-image top-0 right-0 absolute w-full h-full object-cover " src={project.image} alt={`${t("work.imageAlt")} ${project.name}`} height={720} width={1280} loading="lazy" decoding="async" />

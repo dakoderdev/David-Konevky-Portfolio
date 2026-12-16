@@ -55,13 +55,13 @@ const otherLang = lang === "en" ? "es" : "en";
       </button>
       <ul id="nav-menu" class="nav-menu-panel flex-col sm:flex-row sm:relative sm:mt-0 sm:bg-transparent sm:shadow-none sm:p-0 max-sm:bg-white transition-colors duration-300">
         <li>
-          <a id="home" data-shortcut={t("nav.homeKey")} href={localizePath("/#hero-section", lang)} class:list={["py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3", { "font-bold": !isBlogPage }]}><kbd class="font-doto hidden md:inline-block">[{t("nav.homeKey")}]</kbd> {t("nav.home")}</a>
+          <a id="home" data-shortcut={t("nav.homeKey")} href={localizePath("/#hero-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3" aria-current={!isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.homeKey")}]</kbd> {t("nav.home")}</a>
         </li>
         <li>
           <a id="work" data-shortcut={t("nav.workKey")} href={localizePath("/#work-section", lang)} class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3"><kbd class="font-doto hidden md:inline-block">[{t("nav.workKey")}]</kbd> {t("nav.work")}</a>
         </li>
         <li>
-          <a id="blog" data-shortcut={t("nav.blogKey")} href="/blog/" class:list={["py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3", { "font-bold": isBlogPage }]}><kbd class="font-doto hidden md:inline-block">[{t("nav.blogKey")}]</kbd> {t("nav.blog")}</a>
+          <a id="blog" data-shortcut={t("nav.blogKey")} href="/blog/" class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3" aria-current={isBlogPage ? "location" : undefined}><kbd class="font-doto hidden md:inline-block">[{t("nav.blogKey")}]</kbd> {t("nav.blog")}</a>
         </li>
         <li>
           <a id="contact" data-shortcut={t("nav.contactKey")} href="#contact-section" class="py-1 px-3 text-nowrap flex gap-1 items-center max-sm:text-xl max-sm:py-3"><kbd class="font-doto hidden md:inline-block">[{t("nav.contactKey")}]</kbd> {t("nav.contact")}</a>
@@ -133,6 +133,35 @@ const otherLang = lang === "en" ? "es" : "en";
     display: flex;
   }
 
+  /* Current section: the same bar of characters that frames Education. */
+  #nav-menu a {
+    position: relative;
+  }
+  #nav-menu a::before,
+  #nav-menu a::after {
+    content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+    position: absolute;
+    inset-inline: 0.75rem;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    line-height: 0.625rem;
+    letter-spacing: 0.1em;
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 300ms steps(8);
+  }
+  #nav-menu a::before {
+    top: -0.1rem;
+  }
+  #nav-menu a::after {
+    bottom: -0.1rem;
+  }
+  #nav-menu a[aria-current]::before,
+  #nav-menu a[aria-current]::after {
+    clip-path: inset(0);
+  }
+
   @media (max-width: 639.98px) {
     .nav-menu-panel {
       position: fixed;
@@ -170,9 +199,9 @@ const otherLang = lang === "en" ? "es" : "en";
   function setSelected(id: string) {
     navLinks.forEach((link) => {
       if (link.id === id) {
-        link.classList.add("font-bold");
+        link.setAttribute("aria-current", "location");
       } else {
-        link.classList.remove("font-bold");
+        link.removeAttribute("aria-current");
       }
     });
   }
@@ -307,7 +336,8 @@ const otherLang = lang === "en" ? "es" : "en";
 
     const setSelected = (id: string) => {
       navLinks.forEach((link) => {
-        link.classList.toggle("font-bold", link.id === id);
+        if (link.id === id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     };
 

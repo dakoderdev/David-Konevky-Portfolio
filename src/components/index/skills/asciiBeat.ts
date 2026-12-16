@@ -25,7 +25,9 @@ function draw(canvas: HTMLCanvasElement, reach: number[], beat: number) {
   reach.forEach((length, row) => {
     for (let i = 0; i < Math.ceil(length * cols); i++) {
       const col = fromRight ? cols - 1 - i : i;
-      const ink = 1 - i / (length * cols) + (noise(col + beat * 7, row) - 0.5) * 0.3;
+      // narrow (phones): fade the whole row as it falls, or the outer column would stay solid
+      const strength = cols < 6 ? Math.min(0.2 + length, 1) : 1;
+      const ink = (1 - i / (length * cols)) * strength + (noise(col + beat * 7, row) - 0.5) * 0.3;
       if (ink <= 0) continue;
       if (ink > SOLID) {
         const dot = blackDot(col, row);

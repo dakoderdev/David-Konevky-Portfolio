@@ -216,6 +216,19 @@ const otherLang = lang === "en" ? "es" : "en";
       --edge: 0rem;
       --button-gap: 0.5rem;
     }
+    /* TWEAK: iOS only. Only WebKit on iPhone and iPad supports this property. */
+    @supports (-webkit-touch-callout: none) {
+      #site-header {
+        --edge: 0.25rem;
+      }
+      /* Center the bottom buttons; fit-content keeps the sides tappable. */
+      #site-header :is(#site-links, #site-link-boxes) {
+        left: 0;
+        right: 0;
+        width: fit-content;
+        margin-inline: auto;
+      }
+    }
 
     /* The logo and menu button always invert what's behind them, so only the box
        behind each one fades in on scroll. The nav must not be a stacking context here,
@@ -330,7 +343,10 @@ const otherLang = lang === "en" ? "es" : "en";
       bottom: var(--edge);
       left: var(--edge);
       gap: var(--button-gap);
-      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      /* Sliding back in: visible straight away. */
+      transition:
+        transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0s;
     }
     #site-links {
       mix-blend-mode: difference;
@@ -366,6 +382,13 @@ const otherLang = lang === "en" ? "es" : "en";
     #site-header:is(.links-hidden, .at-footer):not(.menu-open, :has(#site-links:focus-within))
       :is(#site-links, #site-link-boxes) {
       transform: translateY(calc(100% + 1rem));
+      /* iOS Safari's see-through toolbar shows whatever is below the viewport,
+         so being offscreen isn't enough. */
+      opacity: 0;
+      /* Slide first, then fade, or the slide is never seen. */
+      transition:
+        transform 400ms ease-in-out,
+        opacity 150ms 300ms;
     }
     /* Over the open menu, the links match the menu instead of the page. */
     .menu-open:has(#site-nav[data-theme="light"]) :is(#site-links, #site-link-boxes) {

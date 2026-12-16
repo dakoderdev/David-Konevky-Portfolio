@@ -132,6 +132,7 @@ export function initChromeIcon(canvas: HTMLCanvasElement, host: HTMLElement): ((
   const dispose = createAsciiRenderer(canvas, host, {
     frag: FRAG,
     ink: S.ink,
+    darkLines: true,
     bright: (width) => (width < S.narrow ? S.narrowBright : 0.5),
     follow: S.follow,
     cell: (width) => (width < S.narrow ? S.narrowCell : 6),

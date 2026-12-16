@@ -22,7 +22,8 @@ void main(){vec2 fc=gl_FragCoord.xy*u_px,p=(fc-.5*u_res)/u_res.y;
  vec3 col;
  if(!hit){col=mix(BG_B,BG_A,fc.y/u_res.y)*(1.-.25*length(p*vec2(.6,.9)));col*=1.-SHADOW*exp(-max(mind,0.)*3.);}
  else col=chrome(nrm(ro+rd*t),rd);
- ${TONEMAP}}`;
+ ${TONEMAP}
+ o.a=hit?.97:1.;}`;
 
 export function initChromeAscii(canvas: HTMLCanvasElement, host: HTMLElement): (() => void) | null {
   // no cursor (touch screens) means no follower ball
@@ -48,6 +49,7 @@ export function initChromeAscii(canvas: HTMLCanvasElement, host: HTMLElement): (
 
   return createAsciiRenderer(canvas, host, {
     frag: FRAG,
+    squares: true,
     frame(gl, u, f) {
       gl.uniform1i(u.u_n, placeBalls(f.clock, f.aspect, f.x, f.y));
       gl.uniform4fv(u.u_balls, balls);

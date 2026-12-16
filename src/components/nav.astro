@@ -117,13 +117,15 @@ const otherLang = lang === "en" ? "es" : "en";
   /* The nav and the links sit on opposite edges of the screen, so each one
      takes its theme from the section behind it. */
   #site-nav,
-  #site-links {
+  #site-links,
+  #site-link-boxes {
     --bg: white;
     --fg: black;
     color: var(--fg);
   }
   #site-nav[data-theme="dark"],
-  #site-links[data-theme="dark"] {
+  #site-links[data-theme="dark"],
+  #site-link-boxes[data-theme="dark"] {
     --bg: black;
     --fg: white;
   }
@@ -159,6 +161,11 @@ const otherLang = lang === "en" ? "es" : "en";
       color: var(--bg);
       transition-duration: 0s;
     }
+  }
+
+  /* A copy of the links that only draws their boxes, see the script. */
+  #site-link-boxes {
+    display: none;
   }
 
   .hamburger-icon-open,
@@ -316,62 +323,56 @@ const otherLang = lang === "en" ? "es" : "en";
       color: var(--bg);
     }
 
-    #site-links {
+    /* Like the logo: the buttons always invert what's behind them, and only
+       the boxes underneath fade in on scroll. */
+    #site-links,
+    #site-link-boxes {
       bottom: var(--edge);
       left: var(--edge);
       gap: var(--button-gap);
       transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    /* An inset line instead of a border, so icons line up with the logo above. */
-    .site-link {
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 15%, var(--bg));
-    }
-    /* At the top of the page the buttons lose their boxes and invert what's
-       behind them, like the logo and menu button. */
-    .site-link {
-      transition:
-        background-color 300ms,
-        box-shadow 300ms,
-        color 300ms;
-    }
-    #site-header:not(.is-scrolled, .menu-open) #site-links {
+    #site-links {
       mix-blend-mode: difference;
     }
-    /* :where() lets the press styles still win. */
-    :where(#site-header:not(.is-scrolled, .menu-open)) .site-link {
+    #site-links .site-link {
       background-color: transparent;
-      box-shadow: none;
       color: white;
     }
-    #site-header:not(.is-scrolled, .menu-open) .site-link:active {
+    #site-links .site-link:active {
       background-color: white;
       color: black;
+      transition-duration: 0s;
     }
-    /* Back at the top, start inverting only once the boxes have faded out. */
-    @supports (transition-behavior: allow-discrete) {
-      #site-header:not(.is-scrolled, .menu-open) #site-links {
-        transition:
-          transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-          mix-blend-mode 0s 300ms allow-discrete;
-      }
-      :where(#site-header:not(.is-scrolled, .menu-open)) .site-link {
-        transition:
-          background-color 300ms,
-          box-shadow 300ms,
-          color 0s 300ms;
-      }
+    #site-link-boxes {
+      display: flex;
+      z-index: 994;
+      pointer-events: none;
+    }
+    /* An inset line instead of a border, so icons line up with the logo above. */
+    #site-link-boxes .site-link {
+      color: transparent;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 15%, var(--bg));
+      transition:
+        opacity 300ms,
+        background-color 300ms,
+        box-shadow 300ms;
+    }
+    #site-header:not(.is-scrolled, .menu-open) #site-link-boxes .site-link {
+      opacity: 0;
     }
 
     /* Out of the way while reading down, and at the footer, which has the same links. */
-    #site-header:is(.links-hidden, .at-footer):not(.menu-open) #site-links:not(:focus-within) {
+    #site-header:is(.links-hidden, .at-footer):not(.menu-open, :has(#site-links:focus-within))
+      :is(#site-links, #site-link-boxes) {
       transform: translateY(calc(100% + 1rem));
     }
     /* Over the open menu, the links match the menu instead of the page. */
-    .menu-open:has(#site-nav[data-theme="light"]) #site-links {
+    .menu-open:has(#site-nav[data-theme="light"]) :is(#site-links, #site-link-boxes) {
       --bg: white;
       --fg: black;
     }
-    .menu-open:has(#site-nav[data-theme="dark"]) #site-links {
+    .menu-open:has(#site-nav[data-theme="dark"]) :is(#site-links, #site-link-boxes) {
       --bg: black;
       --fg: white;
     }
@@ -382,6 +383,7 @@ const otherLang = lang === "en" ? "es" : "en";
     #nav-menu a::before,
     #nav-menu a::after,
     #site-links,
+    #site-link-boxes,
     .hamburger-icon-open,
     .hamburger-icon-close {
       transition: none !important;
@@ -408,6 +410,14 @@ const otherLang = lang === "en" ? "es" : "en";
       else link.removeAttribute("aria-current");
     });
   }
+
+  // The boxes behind the links have to sit outside their blend mode, so they
+  // are a hidden-content copy, which keeps every width in step with the text.
+  const linkBoxes = siteLinks.cloneNode(true) as HTMLElement;
+  linkBoxes.id = "site-link-boxes";
+  linkBoxes.inert = true;
+  linkBoxes.setAttribute("aria-hidden", "true");
+  siteLinks.before(linkBoxes);
 
   // --- Mobile menu ---
 
@@ -531,7 +541,10 @@ const otherLang = lang === "en" ? "es" : "en";
   document.querySelectorAll<HTMLElement>("[data-nav-theme]").forEach((section) => {
     const theme = section.dataset.navTheme === "dark" ? "dark" : "light";
     for (const bar of [nav, siteLinks]) {
-      onSectionAt(() => getThemeLine(bar), section, () => (bar.dataset.theme = theme));
+      onSectionAt(() => getThemeLine(bar), section, () => {
+        bar.dataset.theme = theme;
+        if (bar === siteLinks) linkBoxes.dataset.theme = theme;
+      });
     }
   });
 </script>

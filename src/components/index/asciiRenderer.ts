@@ -65,6 +65,8 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/uC);
  // four taps on the cell's corners: a soft blur a bit wider than the cell, which keeps outlines solid
  vec2 q=cell+.5;vec3 c=.25*(texture(uS,(q+vec2(-.5,-.5))/uG).rgb+texture(uS,(q+vec2(.5,-.5))/uG).rgb+texture(uS,(q+vec2(-.5,.5))/uG).rgb+texture(uS,(q+vec2(.5,.5))/uG).rgb);
  float l=dot(c,vec3(.299,.587,.114));l=clamp((l-.5)*uCon+.5+uBr,0.,1.);if(uInv>.5)l=1.-l;
+ // alpha below 1 is fine linework: read unblurred, capped at the "|" glyph
+ l=max(l,(1.-texture(uS,q/uG).a)*.67);
  float idx=floor(l*(uN-1.)+.5);vec2 g=fract(fc/uC);g.y=1.-g.y;
  float m=texture(uA,vec2((idx+g.x)/uN,g.y)).r;
  vec3 r=c/max(max(max(c.r,c.g),c.b),max(1.-uInk,.004))*m;if(uOut>.5)r=1.-r;o=vec4(r,1);}`;

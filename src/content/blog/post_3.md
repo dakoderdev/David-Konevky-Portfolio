@@ -113,7 +113,7 @@ The hand happened initially because I wanted something that could evoke to more 
 
 <figure>
   <img class="max-w-sm w-full min-[384px]:mx-auto" src="/blog/post_3/image_12.webp" alt="Poster made of colorful squares and circles forming a shape, with the text 'underscores' spelled out in light gray letters at the bottom">
-  <figcaption>From @grafiksium, I REALLY liked the look of this one. So props to them for making such an amazing poster. Hopefully I can make stuff as cool as this in the future.</figcaption>
+  <figcaption>From <a href="https://www.instagram.com/grafiksium/">@grafiksium</a>, I REALLY liked the look of this one. So props to them for making such an amazing poster. Hopefully I can make stuff as cool as this in the future.</figcaption>
 </figure>
 
 And this is how mine turned out initially:

@@ -64,3 +64,11 @@ html {
     height: 1.25rem;
     background: var(--ascii-bar);
 }
+
+/* TWEAK: smaller dashes on phones, where the desktop size looks big for the screen. */
+@media (max-width: 639.98px) {
+    :root {
+        --ascii-bar: repeating-linear-gradient(90deg, currentColor 0 0.625rem, transparent 0 0.6875rem)
+            left center / 100% 1px no-repeat;
+    }
+}

@@ -6,8 +6,8 @@ const items = MY_SKILLS.featured;
 
 <div id="scattered-stage" class="relative px-4 w-full flex justify-center">
   {/* Before the cards, so they cover it when there is little room on the sides */}
-  <canvas data-side="left" aria-hidden="true" class="ascii-beat absolute -left-4 sm:-left-12 top-0 w-6 sm:w-32 h-full"></canvas>
-  <canvas data-side="right" aria-hidden="true" class="ascii-beat absolute -right-4 sm:-right-12 top-0 w-6 sm:w-32 h-full"></canvas>
+  <canvas data-side="left" aria-hidden="true" class="ascii-beat absolute -left-4 sm:-left-12 top-0 w-8 sm:w-32 h-full"></canvas>
+  <canvas data-side="right" aria-hidden="true" class="ascii-beat absolute -right-4 sm:-right-12 top-0 w-8 sm:w-32 h-full"></canvas>
   <div id="scattered-grid" class="relative w-fit grid gap-4 md:gap-8 grid-cols-3 md:grid-cols-4 lg:grid-cols-5 justify-center">
     {items.map((skill) => (
       <div

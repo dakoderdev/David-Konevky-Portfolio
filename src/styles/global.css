@@ -52,3 +52,15 @@ html {
     text-align: center;
     color: rgba(0, 0, 0, 0.7);
 }
+
+/* The "━" bars, drawn in CSS: Geist Pixel lacks that character, so each device
+   would borrow it from its own system font, and phones draw it much thicker. */
+:root {
+    --ascii-bar: repeating-linear-gradient(90deg, currentColor 0 0.875rem, transparent 0 0.9625rem)
+        left center / 100% 1.3px no-repeat;
+}
+
+.ascii-bar {
+    height: 1.25rem;
+    background: var(--ascii-bar);
+}

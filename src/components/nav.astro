@@ -186,14 +186,11 @@ const otherLang = lang === "en" ? "es" : "en";
   }
   #nav-menu a::before,
   #nav-menu a::after {
-    content: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+    content: "";
     position: absolute;
     inset-inline: 0.75rem;
-    overflow: hidden;
-    white-space: nowrap;
-    font-size: 0.875rem;
-    line-height: 0.625rem;
-    letter-spacing: 0.1em;
+    height: 0.625rem;
+    background: var(--ascii-bar);
     opacity: 1;
     clip-path: inset(0 100% 0 0);
     transition: clip-path 300ms steps(8);

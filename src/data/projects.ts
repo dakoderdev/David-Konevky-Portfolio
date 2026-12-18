@@ -34,12 +34,12 @@ const PROJECTS = [
     },
     {
         name: "Showboxd",
-        stack: ["Next.js", "Tailwind CSS", "Supabase", "Vercel"],
+        stack: ["Next.js", "Tailwind CSS", "Neon", "Drizzle", "Vercel"],
         image: showboxd,
         link: "https://showboxd.vercel.app/",
         description: {
-            en: `Interactive vertical slice of a platform for rating, logging, and commenting on TV shows. Has an authorization system and uses Supabase as its database`,
-            es: `Vertical slice interactivo de una plataforma para puntuar, registrar y comentar series. Tiene un sistema de autenticación y usa Supabase como base de datos.`,
+            en: `Platform for tracking, rating and reviewing TV shows. You can tick off episodes, rate shows and seasons, save and like them, and keep a diary of reviews on your profile. It has user accounts, runs on a Neon Postgres database and gets its show data from TMDB.`,
+            es: `Plataforma para seguir, puntuar y reseñar series. Permite marcar episodios vistos, puntuar series y temporadas, guardarlas y darles me gusta, y llevar un diario de reseñas en tu perfil. Tiene cuentas de usuario, usa una base de datos Postgres en Neon y obtiene los datos de las series de TMDB.`,
         },
     },
     {

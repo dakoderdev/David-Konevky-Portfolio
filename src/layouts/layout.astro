@@ -6,7 +6,9 @@ import { getLang, useTranslations, languages, localizePath, defaultLang, type La
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const site = "https://david-konevky-porfolio.vercel.app";
+const site = "https://david-konevky-portfolio.vercel.app";
+// Link preview card, 1200 x 630
+const ogImage = site + "/og/beat.png";
 // Only the homepage has a Spanish version so far; the blog is English-only
 const isHome = Astro.url.pathname.replace(/\/$/, "") === localizePath("", lang).replace(/\/$/, "");
 ---
@@ -33,11 +35,17 @@ const isHome = Astro.url.pathname.replace(/\/$/, "") === localizePath("", lang).
 		<meta property="og:url" content={site + localizePath("/", lang)} />
 		<meta property="og:locale" content={lang === "es" ? "es_AR" : "en_US"} />
 		<meta property="og:type" content="website" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="David Konevky, Design Engineer" />
 
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content="David Konevky | Design Engineer" />
 		<meta name="twitter:description" content={t("meta.ogDescription")} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content="David Konevky, Design Engineer" />
 
 		{isHome && (Object.keys(languages) as Lang[]).map((l) => (
 			<link rel="alternate" hreflang={l} href={site + localizePath("/", l)} />

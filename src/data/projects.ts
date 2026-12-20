@@ -46,7 +46,7 @@ const PROJECTS = [
         name: "Vuement",
         stack: ["Next.js", "Tailwind CSS", "Shopify", "Lenis", "WebGL", "Vercel"],
         image: vuement,
-        link: "https://vuemant.vercel.app/",
+        link: "https://vuement.vercel.app/",
         description: {
             en: `Shopify storefront for a fictional Swiss deluxe lighting brand, with products, cart and checkout powered by Shopify. Hand-written WebGL scenes.`,
             es: `Tienda de demostración para una marca suiza de iluminación ficticia, con productos, carrito y checkout gestionados por Shopify, y escenas WebGL escritas a mano, como el vidrio acanalado de la portada.`,

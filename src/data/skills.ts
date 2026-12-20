@@ -54,6 +54,14 @@ const SKILLS = {
         svg: "/skills/gsap.svg",
     },
 
+    shopify: {
+        name: "Shopify",
+        svg: "/skills/shopify.svg",
+    },
+    lenis: {
+        name: "Lenis",
+        svg: "/skills/lenis.svg",
+    },
     node: {
         name: "Node.js",
         svg: "/skills/node.svg",
@@ -143,6 +151,7 @@ const MY_SKILLS = {
         SKILLS.shadcn,
         SKILLS.zustand,
         SKILLS.gsap,
+        SKILLS.lenis,
     ],
 
     backend: [
@@ -152,6 +161,7 @@ const MY_SKILLS = {
         SKILLS.prisma,
         SKILLS.neon,
         SKILLS.supabase,
+        SKILLS.shopify,
     ],
 
     infrastructure: [

@@ -1,7 +1,7 @@
 import cef18 from "../assets/projects/cef-18.png";
 import corralonArtesan from "../assets/projects/corralon-artesan.png";
 import showboxd from "../assets/projects/showboxd.png";
-import vinimusic from "../assets/projects/vinimusic-metro.png";
+import vuement from "../assets/projects/vuement.png";
 
 const PROJECTS = [
     {
@@ -43,13 +43,13 @@ const PROJECTS = [
         },
     },
     {
-        name: "Vinimusic",
-        stack: ["Next.js", "Auth.js", "Tailwind CSS", "Zustand", "Netlify"],
-        image: vinimusic,
-        link: "https://vinimusic.netlify.app/",
+        name: "Vuement",
+        stack: ["Next.js", "Tailwind CSS", "Shopify", "Lenis", "WebGL", "Vercel"],
+        image: vuement,
+        link: "https://vuemant.vercel.app/",
         description: {
-            en: `Custom mock-up of a vinyl records E-Commerce page, with a Frutiger Aero aesthetic.`,
-            es: `Maqueta a medida de un E-Commerce de discos de vinilo, con estética Frutiger Aero.`,
+            en: `Shopify storefront for a fictional Swiss deluxe lighting brand, with products, cart and checkout powered by Shopify. Hand-written WebGL scenes.`,
+            es: `Tienda de demostración para una marca suiza de iluminación ficticia, con productos, carrito y checkout gestionados por Shopify, y escenas WebGL escritas a mano, como el vidrio acanalado de la portada.`,
         },
     },
     /*{

@@ -36,7 +36,7 @@ const PROJECTS = [
         name: "Bingeclub",
         stack: ["Next.js", "Tailwind CSS", "Neon", "Drizzle", "Vercel"],
         image: bingeclub,
-        link: "https://bingeclub.vercel.app/",
+        link: "https://thebingeclub.vercel.app/",
         description: {
             en: `Platform for tracking, rating and reviewing TV shows. You can tick off episodes, rate shows and seasons, save and like them, and keep a diary of reviews on your profile. It has user accounts, runs on a Neon Postgres database and gets its show data from TMDB.`,
             es: `Plataforma para seguir, puntuar y reseñar series. Permite marcar episodios vistos, puntuar series y temporadas, guardarlas y darles me gusta, y llevar un diario de reseñas en tu perfil. Tiene cuentas de usuario, usa una base de datos Postgres en Neon y obtiene los datos de las series de TMDB.`,

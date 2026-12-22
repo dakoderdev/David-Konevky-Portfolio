@@ -1,6 +1,6 @@
 import cef18 from "../assets/projects/cef-18.png";
 import corralonArtesan from "../assets/projects/corralon-artesan.png";
-import showboxd from "../assets/projects/showboxd.png";
+import bingeclub from "../assets/projects/bingeclub.png";
 import vuement from "../assets/projects/vuement.png";
 
 const PROJECTS = [
@@ -33,10 +33,10 @@ const PROJECTS = [
         },
     },
     {
-        name: "Showboxd",
+        name: "Bingeclub",
         stack: ["Next.js", "Tailwind CSS", "Neon", "Drizzle", "Vercel"],
-        image: showboxd,
-        link: "https://showboxd.vercel.app/",
+        image: bingeclub,
+        link: "https://bingeclub.vercel.app/",
         description: {
             en: `Platform for tracking, rating and reviewing TV shows. You can tick off episodes, rate shows and seasons, save and like them, and keep a diary of reviews on your profile. It has user accounts, runs on a Neon Postgres database and gets its show data from TMDB.`,
             es: `Plataforma para seguir, puntuar y reseñar series. Permite marcar episodios vistos, puntuar series y temporadas, guardarlas y darles me gusta, y llevar un diario de reseñas en tu perfil. Tiene cuentas de usuario, usa una base de datos Postgres en Neon y obtiene los datos de las series de TMDB.`,

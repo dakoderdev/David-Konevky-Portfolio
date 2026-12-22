@@ -56,6 +56,8 @@ export const ui = {
     "blog.seeMore": "See More",
 
     "footer.contact": "Contact",
+
+    "cv.href": "/curriculums/David-Konevky_Front-End_Developer_CV.pdf",
   },
   es: {
     "meta.title": "David Konevky - Portafolio | Ingeniero Front-End",
@@ -102,6 +104,8 @@ export const ui = {
     "blog.seeMore": "Ver más",
 
     "footer.contact": "Contacto",
+
+    "cv.href": "/curriculums/David-Konevky_Desarrollador-Front-end_CV.pdf",
   },
 } as const;
 
